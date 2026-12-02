@@ -7,9 +7,9 @@ name: SVG Update
 on:
   push:
     branches: [main]
-    schedule:
+  schedule:
     - cron: "0 4 * * *"
-    workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -58,8 +58,12 @@ jobs:
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
-          git add dark.svg light.svg cache/*.txt || true
-          git commit -m "workflow: SVG files updated" -a || echo "No changes to commit"
-          git push
+          git add dark.svg light.svg portfolio_dark.svg portfolio_light.svg assets/projects/*.svg cache/*.txt || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "workflow: SVG files updated"
+            git push
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

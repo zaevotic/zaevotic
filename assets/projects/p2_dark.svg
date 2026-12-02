@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="88" viewBox="0 0 424 88">
+  <defs>
+    <radialGradient id="cGlow" cx="12%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#341920" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#08090A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D47A86" stop-opacity="0.05"/>
+      <stop offset="45%" stop-color="#D47A86" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#D47A86" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <pattern id="cScan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.20"/>
+    </pattern>
+
+    <style>
+      text {
+        font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      }
+      .gt    { font-size: 12px; font-weight: 700; fill: #BE5A66; }
+      .name  { font-size: 12.5px; font-weight: 700; fill: #DADBDC; }
+      .star  { font-size: 10.5px; fill: #5F6673; }
+      .sep   { font-size: 10.5px; fill: #474D58; }
+      .lang  { font-size: 10.5px; font-weight: 600; fill: #D47A86; }
+      .arrow { font-size: 11px; fill: #474D58; }
+      .desc  { font-size: 11px; fill: #B8BEC8; }
+    </style>
+  </defs>
+
+  <rect width="424" height="88" rx="8" fill="#08090A"/>
+  <rect width="424" height="88" rx="8" fill="url(#cGlow)"/>
+  <rect x="1" y="1" width="422" height="86" rx="7" fill="url(#cSheen)"/>
+  <rect x="0.5" y="0.5" width="423" height="87" rx="7.5" fill="none" stroke="#22252C" stroke-width="1"/>
+
+  <!-- Centered top HudCard hairline crest -->
+  <rect x="192.0" y="0.5" width="40" height="1.5" rx="0.75" fill="#D47A86" opacity="0.75"/>
+
+  <!-- Subtle corner registration brackets -->
+  <path fill="none" stroke="#BE5A66" stroke-width="1.2" opacity="0.72" d="
+    M 8 16 L 8 8 L 16 8
+    M 408 8 L 416 8 L 416 16
+    M 8 72 L 8 80 L 16 80
+    M 408 80 L 416 80 L 416 72"/>
+
+  <!-- Header row: repo name + stars/lang/arrow -->
+  <text x="18" y="28" xml:space="preserve"><tspan class="gt">&gt; </tspan><tspan class="name">kyvyrn</tspan></text>
+  <text x="406" y="28" text-anchor="end" xml:space="preserve"><tspan class="star">★ 0</tspan><tspan class="sep"> · </tspan><tspan class="lang">TypeScript</tspan><tspan class="arrow">  ↗</tspan></text>
+
+  <line x1="18" y1="38" x2="406" y2="38" stroke="#1F2229" stroke-width="1"/>
+
+  <text x="18" y="56" class="desc">This will try and create native like apps for every</text>
+  <text x="18" y="72" class="desc">webapp that exists (hopefully)</text>
+
+  <rect width="424" height="88" rx="8" fill="url(#cScan)" pointer-events="none"/>
+</svg>

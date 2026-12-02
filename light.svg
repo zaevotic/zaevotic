@@ -1,110 +1,293 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="614" viewBox="0 0 860 614">
   <defs>
-    <style>
-      text { font-family: 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,monospace; font-size: 15px; }
-      .bg   { fill: #f5f2ee; }
-      .bdr  { fill: none; stroke: #d8cfc4; stroke-width: 1; }
-      .red  { fill: #9e3a22; }
-      .redf { fill: #7a2c18; }
-      .dim  { fill: #b0a090; }
-      .mid  { fill: #5c4e42; }
-      .val  { fill: #2a2018; }
-      .brgt { fill: #1a1208; }
-      .dot  { fill: #c8bcae; }
-      .add  { fill: #4a8a3a; }
-      .del  { fill: #9e3a22; }
+    <clipPath id="cardClip">
+      <rect width="860" height="614" rx="10"/>
+    </clipPath>
 
-      /* ── ANIMATION KEYFRAMES ─────────────────────────── */
-      
-      /* Pure hardware blink for terminal cursor */
+    <radialGradient id="bgGlow" cx="84%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#E8CFD4" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#F4F5F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.025"/>
+    </pattern>
+
+    <style>
+      text {
+        font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      }
+      .prompt-box  { font-size: 13px; fill: #9AA1AE; }
+      .prompt-sym  { font-size: 13px; fill: #A64552; }
+      .prompt-user { font-size: 13px; font-weight: 700; fill: #933644; }
+      .prompt-dim  { font-size: 13px; fill: #7B8392; }
+      .prompt-host { font-size: 13px; font-weight: 700; fill: #181A1F; }
+      .prompt-cmd  { font-size: 13px; fill: #373C47; }
+      .header-tag  { font-size: 10px; letter-spacing: 1.4px; fill: #9AA1AE; }
+
+      .sec-hdr     { font-size: 12px; font-weight: 700; fill: #A64552; letter-spacing: 0.4px; }
+      .dot-bullet  { font-size: 12px; font-weight: 700; fill: #B65B68; }
+      .key         { font-size: 12px; fill: #5C6472; }
+      .val         { font-size: 12px; fill: #181A1F; }
+      .val-muted   { font-size: 12px; fill: #373C47; }
+      .dim         { font-size: 12px; fill: #7B8392; }
+      .rose        { font-size: 12px; fill: #A64552; }
+      .rose-hi     { font-size: 12px; fill: #933644; }
+      .add         { font-size: 12px; fill: #3E6F5E; }
+      .del         { font-size: 12px; fill: #B8424D; }
+
+      .leg-name    { font-size: 10.5px; fill: #373C47; }
+      .leg-pct     { font-size: 10.5px; fill: #7B8392; }
+      .sig-lbl     { font-size: 10px; letter-spacing: 1.2px; }
+      .foot-sync   { font-size: 9.5px; letter-spacing: 1px; fill: #9AA1AE; }
+
       @keyframes blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
-
-      @keyframes printRow {
-        from { opacity: 0; transform: translateY(4px); }
+      @keyframes recPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes reveal {
+        from { opacity: 0; transform: translateY(2px); }
         to { opacity: 1; transform: translateY(0); }
       }
-
-      .row {
-        opacity: 0;
-        animation: printRow 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      @keyframes spinCW {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinCCW {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
       }
 
-      .cursor {
-        animation: blink 1s step-end infinite;
-      }
+      .row { animation: reveal 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .d1 { animation-delay: 0.032s; }
+      .d2 { animation-delay: 0.064s; }
+      .d3 { animation-delay: 0.096s; }
+      .d4 { animation-delay: 0.128s; }
+      .d5 { animation-delay: 0.160s; }
+      .d6 { animation-delay: 0.192s; }
+      .d7 { animation-delay: 0.224s; }
+      .d8 { animation-delay: 0.256s; }
+      .d9 { animation-delay: 0.288s; }
+      .d10 { animation-delay: 0.320s; }
+      .d11 { animation-delay: 0.352s; }
+      .d12 { animation-delay: 0.384s; }
+      .d13 { animation-delay: 0.416s; }
+      .d14 { animation-delay: 0.448s; }
+      .d15 { animation-delay: 0.480s; }
+      .cursor { animation: blink 1.05s step-end infinite; }
+      .rec-pulse { animation: recPulse 2.2s ease-in-out infinite; }
+      .spin-cw-slow { animation: spinCW 72s linear infinite; }
+      .spin-ccw-mid { animation: spinCCW 44s linear infinite; }
+      .spin-cw-fast { animation: spinCW 28s linear infinite; }
 
+      @media (prefers-reduced-motion: reduce) {
+        .row, .cursor, .rec-pulse, .spin-cw-slow, .spin-ccw-mid, .spin-cw-fast { animation: none; }
+      }
     </style>
   </defs>
 
-  <rect class="bg" width="860" height="420" rx="6"/>
-  <rect class="bdr" x="0.5" y="0.5" width="859" height="419" rx="6"/>
+  <!-- 1. Pitch Obsidian Canvas + Ambient Rose Glow -->
+  <rect width="860" height="614" rx="10" fill="#F4F5F7"/>
+  <rect width="860" height="614" rx="10" fill="url(#bgGlow)"/>
+  <rect x="0.5" y="0.5" width="859" height="613" rx="9.5" fill="none" stroke="#D2D6DF" stroke-width="1"/>
 
-  <text x="28" y="38" class="dim">┌──────&gt;</text>
-
-  <text x="28" y="60">
-    <tspan class="red">│ </tspan><tspan class="red">zaevo</tspan><tspan class="dim"> on </tspan><tspan class="brgt">OMEN-erde</tspan><tspan class="dim"> at </tspan><tspan class="val">~</tspan>
-  </text>
-
-  <text x="28" y="81">
-    <tspan class="red">└─&gt; </tspan><tspan class="mid">fastfetch</tspan><tspan class="brgt cursor">_</tspan>
-  </text>
-
-  <g class="row step-1">
-    <text x="28" y="116" class="red" font-size="12" letter-spacing="1">- About</text>
-    <line class="div-line step-1" x1="110" y1="111" x2="832" y2="111" stroke="#2b2018" stroke-width="1"/>
+  
+  <!-- Watermarked black-metal-plymouth orbital reticle -->
+  <g clip-path="url(#cardClip)" opacity="0.18">
+    <g class="spin-cw-slow" style="transform-origin: 742.0px 178.0px;">
+      <circle cx="742.0" cy="178.0" r="86.0" fill="none" stroke="#D2D6DF" stroke-width="1" stroke-dasharray="2 6"/>
+      <path d="M 835.90 197.96 A 96.00 96.00 0 0 1 761.96 271.90" fill="none" stroke="#7B8392" stroke-width="1.2"/><path d="M 722.04 271.90 A 96.00 96.00 0 0 1 648.10 197.96" fill="none" stroke="#7B8392" stroke-width="1.2"/><path d="M 648.10 158.04 A 96.00 96.00 0 0 1 722.04 84.10" fill="none" stroke="#7B8392" stroke-width="1.2"/><path d="M 761.96 84.10 A 96.00 96.00 0 0 1 835.90 158.04" fill="none" stroke="#7B8392" stroke-width="1.2"/>
+      <line x1="830.00" y1="178.00" x2="841.00" y2="178.00" stroke="#A64552" stroke-width="1.6"/><line x1="835.29" y1="187.80" x2="837.47" y2="188.03" stroke="#BEC4D0" stroke-width="0.7"/><line x1="833.75" y1="197.50" x2="835.90" y2="197.96" stroke="#BEC4D0" stroke-width="0.7"/><line x1="831.21" y1="206.99" x2="833.30" y2="207.67" stroke="#BEC4D0" stroke-width="0.7"/><line x1="827.69" y1="216.15" x2="829.70" y2="217.05" stroke="#BEC4D0" stroke-width="0.7"/><line x1="821.24" y1="223.75" x2="825.14" y2="226.00" stroke="#5C6472" stroke-width="1.0"/><line x1="817.89" y1="233.13" x2="819.67" y2="234.43" stroke="#BEC4D0" stroke-width="0.7"/><line x1="811.71" y1="240.76" x2="813.34" y2="242.24" stroke="#BEC4D0" stroke-width="0.7"/><line x1="804.76" y1="247.71" x2="806.24" y2="249.34" stroke="#BEC4D0" stroke-width="0.7"/><line x1="797.13" y1="253.89" x2="798.43" y2="255.67" stroke="#BEC4D0" stroke-width="0.7"/><line x1="787.75" y1="257.24" x2="790.00" y2="261.14" stroke="#5C6472" stroke-width="1.0"/><line x1="780.15" y1="263.69" x2="781.05" y2="265.70" stroke="#BEC4D0" stroke-width="0.7"/><line x1="770.99" y1="267.21" x2="771.67" y2="269.30" stroke="#BEC4D0" stroke-width="0.7"/><line x1="761.50" y1="269.75" x2="761.96" y2="271.90" stroke="#BEC4D0" stroke-width="0.7"/><line x1="751.80" y1="271.29" x2="752.03" y2="273.47" stroke="#BEC4D0" stroke-width="0.7"/><line x1="742.00" y1="266.00" x2="742.00" y2="277.00" stroke="#A64552" stroke-width="1.6"/><line x1="732.20" y1="271.29" x2="731.97" y2="273.47" stroke="#BEC4D0" stroke-width="0.7"/><line x1="722.50" y1="269.75" x2="722.04" y2="271.90" stroke="#BEC4D0" stroke-width="0.7"/><line x1="713.01" y1="267.21" x2="712.33" y2="269.30" stroke="#BEC4D0" stroke-width="0.7"/><line x1="703.85" y1="263.69" x2="702.95" y2="265.70" stroke="#BEC4D0" stroke-width="0.7"/><line x1="696.25" y1="257.24" x2="694.00" y2="261.14" stroke="#5C6472" stroke-width="1.0"/><line x1="686.87" y1="253.89" x2="685.57" y2="255.67" stroke="#BEC4D0" stroke-width="0.7"/><line x1="679.24" y1="247.71" x2="677.76" y2="249.34" stroke="#BEC4D0" stroke-width="0.7"/><line x1="672.29" y1="240.76" x2="670.66" y2="242.24" stroke="#BEC4D0" stroke-width="0.7"/><line x1="666.11" y1="233.13" x2="664.33" y2="234.43" stroke="#BEC4D0" stroke-width="0.7"/><line x1="662.76" y1="223.75" x2="658.86" y2="226.00" stroke="#5C6472" stroke-width="1.0"/><line x1="656.31" y1="216.15" x2="654.30" y2="217.05" stroke="#BEC4D0" stroke-width="0.7"/><line x1="652.79" y1="206.99" x2="650.70" y2="207.67" stroke="#BEC4D0" stroke-width="0.7"/><line x1="650.25" y1="197.50" x2="648.10" y2="197.96" stroke="#BEC4D0" stroke-width="0.7"/><line x1="648.71" y1="187.80" x2="646.53" y2="188.03" stroke="#BEC4D0" stroke-width="0.7"/><line x1="654.00" y1="178.00" x2="643.00" y2="178.00" stroke="#A64552" stroke-width="1.6"/><line x1="648.71" y1="168.20" x2="646.53" y2="167.97" stroke="#BEC4D0" stroke-width="0.7"/><line x1="650.25" y1="158.50" x2="648.10" y2="158.04" stroke="#BEC4D0" stroke-width="0.7"/><line x1="652.79" y1="149.01" x2="650.70" y2="148.33" stroke="#BEC4D0" stroke-width="0.7"/><line x1="656.31" y1="139.85" x2="654.30" y2="138.95" stroke="#BEC4D0" stroke-width="0.7"/><line x1="662.76" y1="132.25" x2="658.86" y2="130.00" stroke="#5C6472" stroke-width="1.0"/><line x1="666.11" y1="122.87" x2="664.33" y2="121.57" stroke="#BEC4D0" stroke-width="0.7"/><line x1="672.29" y1="115.24" x2="670.66" y2="113.76" stroke="#BEC4D0" stroke-width="0.7"/><line x1="679.24" y1="108.29" x2="677.76" y2="106.66" stroke="#BEC4D0" stroke-width="0.7"/><line x1="686.87" y1="102.11" x2="685.57" y2="100.33" stroke="#BEC4D0" stroke-width="0.7"/><line x1="696.25" y1="98.76" x2="694.00" y2="94.86" stroke="#5C6472" stroke-width="1.0"/><line x1="703.85" y1="92.31" x2="702.95" y2="90.30" stroke="#BEC4D0" stroke-width="0.7"/><line x1="713.01" y1="88.79" x2="712.33" y2="86.70" stroke="#BEC4D0" stroke-width="0.7"/><line x1="722.50" y1="86.25" x2="722.04" y2="84.10" stroke="#BEC4D0" stroke-width="0.7"/><line x1="732.20" y1="84.71" x2="731.97" y2="82.53" stroke="#BEC4D0" stroke-width="0.7"/><line x1="742.00" y1="90.00" x2="742.00" y2="79.00" stroke="#A64552" stroke-width="1.6"/><line x1="751.80" y1="84.71" x2="752.03" y2="82.53" stroke="#BEC4D0" stroke-width="0.7"/><line x1="761.50" y1="86.25" x2="761.96" y2="84.10" stroke="#BEC4D0" stroke-width="0.7"/><line x1="770.99" y1="88.79" x2="771.67" y2="86.70" stroke="#BEC4D0" stroke-width="0.7"/><line x1="780.15" y1="92.31" x2="781.05" y2="90.30" stroke="#BEC4D0" stroke-width="0.7"/><line x1="787.75" y1="98.76" x2="790.00" y2="94.86" stroke="#5C6472" stroke-width="1.0"/><line x1="797.13" y1="102.11" x2="798.43" y2="100.33" stroke="#BEC4D0" stroke-width="0.7"/><line x1="804.76" y1="108.29" x2="806.24" y2="106.66" stroke="#BEC4D0" stroke-width="0.7"/><line x1="811.71" y1="115.24" x2="813.34" y2="113.76" stroke="#BEC4D0" stroke-width="0.7"/><line x1="817.89" y1="122.87" x2="819.67" y2="121.57" stroke="#BEC4D0" stroke-width="0.7"/><line x1="821.24" y1="132.25" x2="825.14" y2="130.00" stroke="#5C6472" stroke-width="1.0"/><line x1="827.69" y1="139.85" x2="829.70" y2="138.95" stroke="#BEC4D0" stroke-width="0.7"/><line x1="831.21" y1="149.01" x2="833.30" y2="148.33" stroke="#BEC4D0" stroke-width="0.7"/><line x1="833.75" y1="158.50" x2="835.90" y2="158.04" stroke="#BEC4D0" stroke-width="0.7"/><line x1="835.29" y1="168.20" x2="837.47" y2="167.97" stroke="#BEC4D0" stroke-width="0.7"/>
+    </g>
+    <g class="spin-ccw-mid" style="transform-origin: 742.0px 178.0px;">
+      <circle cx="742.0" cy="178.0" r="74.0" fill="none" stroke="#D2D6DF" stroke-width="0.9"/>
+      <path d="M 784.44 117.38 A 74.00 74.00 0 0 1 784.44 238.62" fill="none" stroke="#5C6472" stroke-width="1.8"/><path d="M 699.56 238.62 A 74.00 74.00 0 0 1 699.56 117.38" fill="none" stroke="#5C6472" stroke-width="1.8"/>
+      <path d="M 763.48 244.10 A 69.50 69.50 0 0 1 720.52 244.10" fill="none" stroke="#A64552" stroke-width="2.0"/><path d="M 720.52 111.90 A 69.50 69.50 0 0 1 763.48 111.90" fill="none" stroke="#A64552" stroke-width="2.0"/>
+      <circle cx="816.00" cy="178.00" r="2.4" fill="#933644"/>
+      <circle cx="668.00" cy="178.00" r="2.4" fill="#933644"/>
+    </g>
+    <g class="spin-cw-fast" style="transform-origin: 742.0px 178.0px;">
+      <circle cx="742.0" cy="178.0" r="54.0" fill="none" stroke="#7B8392" stroke-width="0.8" stroke-dasharray="1 6"/>
+      <path d="M 790.94 200.82 A 54.00 54.00 0 0 1 764.82 226.94" fill="none" stroke="#933644" stroke-width="2.3"/><path d="M 719.18 226.94 A 54.00 54.00 0 0 1 693.06 200.82" fill="none" stroke="#933644" stroke-width="2.3"/><path d="M 693.06 155.18 A 54.00 54.00 0 0 1 719.18 129.06" fill="none" stroke="#933644" stroke-width="2.3"/><path d="M 764.82 129.06 A 54.00 54.00 0 0 1 790.94 155.18" fill="none" stroke="#933644" stroke-width="2.3"/>
+    </g>
+    <!-- Minimal geometric center crosshair -->
+    <circle cx="742.0" cy="178.0" r="14" fill="none" stroke="#D2D6DF" stroke-width="0.8"/>
+    <line x1="733.0" y1="178.0" x2="738.0" y2="178.0" stroke="#A64552" stroke-width="1.1"/>
+    <line x1="746.0" y1="178.0" x2="751.0" y2="178.0" stroke="#A64552" stroke-width="1.1"/>
+    <line x1="742.0" y1="169.0" x2="742.0" y2="174.0" stroke="#A64552" stroke-width="1.1"/>
+    <line x1="742.0" y1="182.0" x2="742.0" y2="187.0" stroke="#A64552" stroke-width="1.1"/>
+    <circle cx="742.0" cy="178.0" r="1.8" fill="#933644"/>
   </g>
 
-  <text x="28" y="136" class="row step-2">
-    <tspan class="redf">. </tspan><tspan class="mid">Role</tspan><tspan class="dot">: .....................</tspan><tspan class="val"> hobbyist . nvim_enthusiast</tspan>
-  </text>
-  <text x="28" y="156" class="row step-3">
-    <tspan class="redf">. </tspan><tspan class="mid">Interests</tspan><tspan class="dot">: ................</tspan><tspan class="val"> linux_ricing . digital_tomfoolery . culinary_war_crimes</tspan>
-  </text>
-  <text x="28" y="176" class="row step-4">
-    <tspan class="redf">. </tspan><tspan class="mid">Location</tspan><tspan class="dot">: .................</tspan><tspan class="val"> 127.0.0.1</tspan>
-  </text>
 
-  <g class="row step-5">
-    <text x="28" y="208" class="red" font-size="12" letter-spacing="1">- GitHub</text>
-    <line class="div-line step-5" x1="120" y1="203" x2="832" y2="203" stroke="#2b2018" stroke-width="1"/>
+  <!-- 2. Shell Prompt Header -->
+  <g class="row d1">
+    <text x="28" y="38" xml:space="preserve"><tspan class="prompt-box">┌─</tspan><tspan class="prompt-sym">◆</tspan><tspan class="prompt-box">─  </tspan><tspan class="prompt-user">zaevo</tspan><tspan class="prompt-dim">@</tspan><tspan class="prompt-host">OMEN-erde</tspan><tspan class="prompt-box"> ╱  </tspan><tspan class="prompt-cmd">~</tspan></text>
+    <text x="28" y="57" xml:space="preserve"><tspan class="prompt-box">└─</tspan><tspan class="prompt-sym">❯</tspan><tspan class="prompt-cmd"> fastfetch</tspan><tspan class="rose-hi cursor"> _</tspan></text>
+    <text x="832" y="38" text-anchor="end" class="header-tag">GITHUB PROFILE</text>
   </g>
 
-  <text x="28" y="228" class="row step-6">
-    <tspan class="redf">. </tspan><tspan class="mid">Repos</tspan><tspan class="dot">: .....</tspan><tspan class="val" id="repo_data">19</tspan>
-    <tspan class="dim"> {Contributed: </tspan><tspan class="val" id="contrib_data">25</tspan><tspan class="dim">}</tspan>
-    <tspan class="dim">  |  Stars</tspan><tspan class="dot">: .......</tspan><tspan class="val" id="star_data">2</tspan>
-  </text>
-  <text x="28" y="248" class="row step-7">
-    <tspan class="redf">. </tspan><tspan class="mid">Commits</tspan><tspan class="dot">: ....................</tspan><tspan class="val" id="commit_data">139</tspan>
-    <tspan class="dim">  |  Followers</tspan><tspan class="dot">: ...</tspan><tspan class="val" id="follower_data">9</tspan>
-  </text>
-  <text x="28" y="268" class="row step-8">
-    <tspan class="redf">. </tspan><tspan class="mid">Lines of Code</tspan><tspan class="dot">: ..</tspan><tspan class="val" id="loc_data">71,317</tspan>
-    <tspan class="dim">  (</tspan><tspan class="add" id="loc_add">390,423</tspan><tspan class="dim">, </tspan><tspan class="del" id="loc_del">319,106</tspan><tspan class="dim"> )</tspan>
-  </text>
-
-  <g class="row step-9">
-    <text x="28" y="300" class="red" font-size="12" letter-spacing="1">- System</text>
-    <line class="div-line step-9" x1="120" y1="295" x2="832" y2="295" stroke="#2b2018" stroke-width="1"/>
+  <!-- 3. Section: About -->
+  <g class="row d2">
+    <text x="28" y="88" class="sec-hdr">- About</text>
+    <line x1="94" y1="84" x2="832" y2="84" stroke="#DCE0E8" stroke-width="1"/>
+  </g>
+  <g class="row d2">
+    <text x="28" y="110" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Role:</tspan></text>
+    <line x1="87.8" y1="107.0" x2="280.0" y2="107.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="110" class="val">hobbyist · nvim_enthusiast</text>
+  </g>
+  <g class="row d3">
+    <text x="28" y="130" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Interests:</tspan></text>
+    <line x1="124.8" y1="127.0" x2="280.0" y2="127.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="130" class="val">linux_ricing · digital_tomfoolery · culinary_war_crimes</text>
+  </g>
+  <g class="row d4">
+    <text x="28" y="150" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Location:</tspan></text>
+    <line x1="117.4" y1="147.0" x2="280.0" y2="147.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="150" class="val">127.0.0.1 // building black-metal-* stack</text>
   </g>
 
-  <text x="28" y="320" class="row step-10">
-    <tspan class="redf">. </tspan><tspan class="mid">OS</tspan><tspan class="dot">: ......................</tspan><tspan class="val"> Arch Linux [Erde]</tspan>
-  </text>
-  <text x="28" y="340" class="row step-11">
-    <tspan class="redf">. </tspan><tspan class="mid">Kernel</tspan><tspan class="dot">: ..................</tspan><tspan class="val"> Linux 7.0.12-zen1-1-zen</tspan>
-  </text>
-  <text x="28" y="360" class="row step-12">
-    <tspan class="redf">. </tspan><tspan class="mid">Shell</tspan><tspan class="dot">: ...................</tspan><tspan class="val"> zsh 5.9.1</tspan>
-  </text>
-  <text x="28" y="380" class="row step-13">
-    <tspan class="redf">. </tspan><tspan class="mid">WM</tspan><tspan class="dot">: ......................</tspan><tspan class="val"> niri 26.04 (Wayland)</tspan>
-  </text>
-  <text x="28" y="400" class="row step-14">
-    <tspan class="redf">. </tspan><tspan class="mid">Terminal</tspan><tspan class="dot">: ................</tspan><tspan class="val"> kitty 0.47.1</tspan>
-  </text>
+  <!-- 4. Section: GitHub -->
+  <g class="row d5">
+    <text x="28" y="184" class="sec-hdr">- GitHub</text>
+    <line x1="102" y1="180" x2="832" y2="180" stroke="#DCE0E8" stroke-width="1"/>
+  </g>
+
+  <g class="row d5">
+    <text x="28" y="206" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Repos:</tspan></text>
+    <line x1="95.2" y1="203.0" x2="280.0" y2="203.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="206" xml:space="preserve"><tspan class="val">36</tspan><tspan class="dim"> (Contributed: </tspan><tspan class="val">50</tspan><tspan class="dim">)  |  Stars: </tspan><tspan class="val">3</tspan></text>
+  </g>
+
+  <g class="row d6">
+    <text x="28" y="226" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Commits:</tspan></text>
+    <line x1="110.0" y1="223.0" x2="280.0" y2="223.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="226" xml:space="preserve"><tspan class="val">223</tspan><tspan class="dim">  |  Followers: </tspan><tspan class="val">10</tspan></text>
+  </g>
+
+  <g class="row d6">
+    <text x="28" y="246" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Lines of Code:</tspan></text>
+    <line x1="154.4" y1="243.0" x2="280.0" y2="243.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="246" xml:space="preserve"><tspan class="val">217,489</tspan><tspan class="dim">  (</tspan><tspan class="add">+2,301,224</tspan><tspan class="dim">, </tspan><tspan class="del">-2,083,735</tspan><tspan class="dim">)</tspan></text>
+  </g>
+
+  <g class="row d7">
+    <text x="28" y="267" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Languages:</tspan></text>
+    <line x1="124.8" y1="264.0" x2="280.0" y2="264.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <rect x="290.0" y="259.5" width="258.4" height="7.5" rx="2" fill="#933644"/>
+    <rect x="550.9" y="259.5" width="83.7" height="7.5" rx="2" fill="#B24C5A"/>
+    <rect x="637.1" y="259.5" width="54.5" height="7.5" rx="2" fill="#C97581"/>
+    <rect x="694.1" y="259.5" width="48.2" height="7.5" rx="2" fill="#6D7584"/>
+    <rect x="744.8" y="259.5" width="28.1" height="7.5" rx="2" fill="#98A0AE"/>
+    <rect x="775.3" y="259.5" width="56.7" height="7.5" rx="2" fill="#C5CBD5"/>
+    <rect x="290.0" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#933644"/>
+    <text x="299.5" y="286.0" xml:space="preserve"><tspan class="leg-name">Shell</tspan><tspan class="leg-pct"> 49%</tspan></text>
+    <rect x="365.8" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#B24C5A"/>
+    <text x="375.3" y="286.0" xml:space="preserve"><tspan class="leg-name">TypeScript</tspan><tspan class="leg-pct"> 16%</tspan></text>
+    <rect x="472.6" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#C97581"/>
+    <text x="482.1" y="286.0" xml:space="preserve"><tspan class="leg-name">JavaScript</tspan><tspan class="leg-pct"> 10%</tspan></text>
+    <rect x="579.4" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#6D7584"/>
+    <text x="588.9" y="286.0" xml:space="preserve"><tspan class="leg-name">Python</tspan><tspan class="leg-pct"> 9%</tspan></text>
+    <rect x="655.2" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#98A0AE"/>
+    <text x="664.7" y="286.0" xml:space="preserve"><tspan class="leg-name">CSS</tspan><tspan class="leg-pct"> 5%</tspan></text>
+    <rect x="712.4" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#C5CBD5"/>
+    <text x="721.9" y="286.0" xml:space="preserve"><tspan class="leg-name">Other</tspan><tspan class="leg-pct"> 11%</tspan></text>
+  </g>
+
+  <!-- 5. Section: System & Layers (2-column split) -->
+  <g class="row d8">
+    <text x="28" y="320" class="sec-hdr">- System</text>
+    <line x1="102" y1="316" x2="434" y2="316" stroke="#DCE0E8" stroke-width="1"/>
+    <text x="468" y="320" class="sec-hdr">- Layers</text>
+    <line x1="542" y1="316" x2="832" y2="316" stroke="#DCE0E8" stroke-width="1"/>
+  </g>
+  <g class="row d8">
+    <text x="28" y="342" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">OS:</tspan></text>
+    <line x1="73.0" y1="339.0" x2="176.0" y2="339.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="186" y="342" class="val">Arch Linux [Erde]</text>
+  </g>
+  <g class="row d9">
+    <text x="28" y="362" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Kernel:</tspan></text>
+    <line x1="102.6" y1="359.0" x2="176.0" y2="359.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="186" y="362" class="val">Linux 7.3.6-zen1-2-zen</text>
+  </g>
+  <g class="row d10">
+    <text x="28" y="382" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Shell:</tspan></text>
+    <line x1="95.2" y1="379.0" x2="176.0" y2="379.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="186" y="382" class="val">zsh 5.9.2</text>
+  </g>
+  <g class="row d11">
+    <text x="28" y="402" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">WM:</tspan></text>
+    <line x1="73.0" y1="399.0" x2="176.0" y2="399.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="186" y="402" class="val">niri 26.04 (Wayland)</text>
+  </g>
+  <g class="row d12">
+    <text x="28" y="422" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Terminal:</tspan></text>
+    <line x1="117.4" y1="419.0" x2="176.0" y2="419.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="186" y="422" class="val">ghostty 1.4.0</text>
+  </g>
+  <g class="row d13">
+    <text x="28" y="442" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Editor:</tspan></text>
+    <line x1="102.6" y1="439.0" x2="176.0" y2="439.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="186" y="442" class="val">neovim 0.12.6</text>
+  </g>
+  <g class="row d8">
+    <text x="468" y="342" xml:space="preserve"><tspan class="rose-hi">L01 </tspan><tspan class="val">refind</tspan></text>
+    <text x="832" y="342" text-anchor="end" class="dim">boot menu</text>
+  </g>
+  <g class="row d9">
+    <text x="468" y="362" xml:space="preserve"><tspan class="rose-hi">L02 </tspan><tspan class="val">plymouth</tspan></text>
+    <text x="832" y="362" text-anchor="end" class="dim">boot splash</text>
+  </g>
+  <g class="row d10">
+    <text x="468" y="382" xml:space="preserve"><tspan class="rose-hi">L03 </tspan><tspan class="val">sddm</tspan></text>
+    <text x="832" y="382" text-anchor="end" class="dim">login manager</text>
+  </g>
+  <g class="row d11">
+    <text x="468" y="402" xml:space="preserve"><tspan class="rose-hi">L04 </tspan><tspan class="val">shell</tspan></text>
+    <text x="832" y="402" text-anchor="end" class="dim">quickshell + niri</text>
+  </g>
+  <g class="row d12">
+    <text x="468" y="422" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Theme:</tspan></text>
+    <text x="832" y="422" text-anchor="end" class="val">black-metal-*</text>
+  </g>
+
+  <!-- 6. Section: Recent -->
+  <g class="row d10">
+    <text x="28" y="476" class="sec-hdr">- Recent</text>
+    <line x1="102" y1="472" x2="832" y2="472" stroke="#DCE0E8" stroke-width="1"/>
+  </g>
+  <g class="row d10">
+    <text x="28" y="498" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">15h ago:</tspan></text>
+    <line x1="110.0" y1="495.0" x2="280.0" y2="495.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="498" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-sddm</tspan></text>
+  </g>
+  <g class="row d11">
+    <text x="28" y="518" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">16h ago:</tspan></text>
+    <line x1="110.0" y1="515.0" x2="280.0" y2="515.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="518" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-plymouth</tspan></text>
+  </g>
+  <g class="row d12">
+    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">16h ago:</tspan></text>
+    <line x1="110.0" y1="535.0" x2="280.0" y2="535.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="538" xml:space="preserve"><tspan class="val-muted">pushed commits</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-refind</tspan></text>
+  </g>
+  <g class="row d13">
+    <text x="28" y="558" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">4d ago:</tspan></text>
+    <line x1="102.6" y1="555.0" x2="280.0" y2="555.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="290" y="558" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">music-mix</tspan></text>
+  </g>
+
+  <!-- 7. Footer Metadata Strip -->
+  <line x1="28" y1="578" x2="832" y2="578" stroke="#DCE0E8" stroke-width="1"/>
+  <text x="28" y="597" class="foot-sync">SYNC 2026-12-02 07:38 UTC</text>
+
+  <!-- 8. Subtle CRT Scanlines Overlay -->
+  <rect width="860" height="614" rx="10" fill="url(#scanlines)" pointer-events="none"/>
 </svg>
