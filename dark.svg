@@ -162,30 +162,30 @@
   <g class="row d5">
     <text x="28" y="206" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Repos:</tspan></text>
     <line x1="95.2" y1="203.0" x2="280.0" y2="203.0" stroke="#343944" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <text x="290" y="206" xml:space="preserve"><tspan class="val">36</tspan><tspan class="dim"> (Contributed: </tspan><tspan class="val">50</tspan><tspan class="dim">)  |  Stars: </tspan><tspan class="val">3</tspan></text>
+    <text x="290" y="206" xml:space="preserve"><tspan class="val">30</tspan><tspan class="dim"> (Contributed: </tspan><tspan class="val">36</tspan><tspan class="dim">)  |  Stars: </tspan><tspan class="val">0</tspan></text>
   </g>
 
   <g class="row d6">
     <text x="28" y="226" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Commits:</tspan></text>
     <line x1="110.0" y1="223.0" x2="280.0" y2="223.0" stroke="#343944" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <text x="290" y="226" xml:space="preserve"><tspan class="val">223</tspan><tspan class="dim">  |  Followers: </tspan><tspan class="val">10</tspan></text>
+    <text x="290" y="226" xml:space="preserve"><tspan class="val">208</tspan><tspan class="dim">  |  Followers: </tspan><tspan class="val">10</tspan></text>
   </g>
 
   <g class="row d6">
     <text x="28" y="246" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Lines of Code:</tspan></text>
     <line x1="154.4" y1="243.0" x2="280.0" y2="243.0" stroke="#343944" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <text x="290" y="246" xml:space="preserve"><tspan class="val">217,489</tspan><tspan class="dim">  (</tspan><tspan class="add">+2,301,224</tspan><tspan class="dim">, </tspan><tspan class="del">-2,083,735</tspan><tspan class="dim">)</tspan></text>
+    <text x="290" y="246" xml:space="preserve"><tspan class="val">212,063</tspan><tspan class="dim">  (</tspan><tspan class="add">+549,448</tspan><tspan class="dim">, </tspan><tspan class="del">-337,385</tspan><tspan class="dim">)</tspan></text>
   </g>
 
   <g class="row d7">
     <text x="28" y="267" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Languages:</tspan></text>
     <line x1="124.8" y1="264.0" x2="280.0" y2="264.0" stroke="#343944" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <rect x="290.0" y="259.5" width="258.4" height="7.5" rx="2" fill="#D47A86"/>
-    <rect x="550.9" y="259.5" width="83.7" height="7.5" rx="2" fill="#BE5A66"/>
-    <rect x="637.1" y="259.5" width="54.5" height="7.5" rx="2" fill="#8E4550"/>
-    <rect x="694.1" y="259.5" width="48.2" height="7.5" rx="2" fill="#68707E"/>
-    <rect x="744.8" y="259.5" width="28.1" height="7.5" rx="2" fill="#4A505D"/>
-    <rect x="775.3" y="259.5" width="56.7" height="7.5" rx="2" fill="#323640"/>
+    <rect x="290.0" y="259.5" width="261.0" height="7.5" rx="2" fill="#D47A86"/>
+    <rect x="553.5" y="259.5" width="84.2" height="7.5" rx="2" fill="#BE5A66"/>
+    <rect x="640.2" y="259.5" width="55.1" height="7.5" rx="2" fill="#8E4550"/>
+    <rect x="697.8" y="259.5" width="48.7" height="7.5" rx="2" fill="#68707E"/>
+    <rect x="749.0" y="259.5" width="28.1" height="7.5" rx="2" fill="#4A505D"/>
+    <rect x="779.6" y="259.5" width="52.4" height="7.5" rx="2" fill="#323640"/>
     <rect x="290.0" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#D47A86"/>
     <text x="299.5" y="286.0" xml:space="preserve"><tspan class="leg-name">Shell</tspan><tspan class="leg-pct"> 49%</tspan></text>
     <rect x="365.8" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#BE5A66"/>
@@ -197,7 +197,7 @@
     <rect x="655.2" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#4A505D"/>
     <text x="664.7" y="286.0" xml:space="preserve"><tspan class="leg-name">CSS</tspan><tspan class="leg-pct"> 5%</tspan></text>
     <rect x="712.4" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#323640"/>
-    <text x="721.9" y="286.0" xml:space="preserve"><tspan class="leg-name">Other</tspan><tspan class="leg-pct"> 11%</tspan></text>
+    <text x="721.9" y="286.0" xml:space="preserve"><tspan class="leg-name">Other</tspan><tspan class="leg-pct"> 10%</tspan></text>
   </g>
 
   <!-- 5. Section: System & Layers (2-column split) -->
@@ -274,7 +274,7 @@
     <text x="290" y="518" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-plymouth</tspan></text>
   </g>
   <g class="row d12">
-    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">16h ago:</tspan></text>
+    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">17h ago:</tspan></text>
     <line x1="110.0" y1="535.0" x2="280.0" y2="535.0" stroke="#343944" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="538" xml:space="preserve"><tspan class="val-muted">pushed commits</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-refind</tspan></text>
   </g>
@@ -286,7 +286,7 @@
 
   <!-- 7. Footer Metadata Strip -->
   <line x1="28" y1="578" x2="832" y2="578" stroke="#1F2229" stroke-width="1"/>
-  <text x="28" y="597" class="foot-sync">SYNC 2026-12-02 07:38 UTC</text>
+  <text x="28" y="597" class="foot-sync">SYNC 2026-12-02 07:55 UTC</text>
 
   <!-- 8. Subtle CRT Scanlines Overlay -->
   <rect width="860" height="614" rx="10" fill="url(#scanlines)" pointer-events="none"/>
