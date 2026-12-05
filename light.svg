@@ -168,36 +168,36 @@
   <g class="row d6">
     <text x="28" y="226" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Commits:</tspan></text>
     <line x1="110.0" y1="223.0" x2="280.0" y2="223.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <text x="290" y="226" xml:space="preserve"><tspan class="val">210</tspan><tspan class="dim">  |  Followers: </tspan><tspan class="val">10</tspan></text>
+    <text x="290" y="226" xml:space="preserve"><tspan class="val">211</tspan><tspan class="dim">  |  Followers: </tspan><tspan class="val">10</tspan></text>
   </g>
 
   <g class="row d6">
     <text x="28" y="246" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Lines of Code:</tspan></text>
     <line x1="154.4" y1="243.0" x2="280.0" y2="243.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <text x="290" y="246" xml:space="preserve"><tspan class="val">230,253</tspan><tspan class="dim">  (</tspan><tspan class="add">+568,350</tspan><tspan class="dim">, </tspan><tspan class="del">-338,097</tspan><tspan class="dim">)</tspan></text>
+    <text x="290" y="246" xml:space="preserve"><tspan class="val">233,489</tspan><tspan class="dim">  (</tspan><tspan class="add">+571,646</tspan><tspan class="dim">, </tspan><tspan class="del">-338,157</tspan><tspan class="dim">)</tspan></text>
   </g>
 
   <g class="row d7">
     <text x="28" y="267" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">Languages:</tspan></text>
     <line x1="124.8" y1="264.0" x2="280.0" y2="264.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
-    <rect x="290.0" y="259.5" width="223.2" height="7.5" rx="2" fill="#933644"/>
-    <rect x="515.7" y="259.5" width="78.3" height="7.5" rx="2" fill="#B24C5A"/>
-    <rect x="596.5" y="259.5" width="71.9" height="7.5" rx="2" fill="#C97581"/>
-    <rect x="671.0" y="259.5" width="48.7" height="7.5" rx="2" fill="#6D7584"/>
-    <rect x="722.1" y="259.5" width="46.0" height="7.5" rx="2" fill="#98A0AE"/>
-    <rect x="770.6" y="259.5" width="61.4" height="7.5" rx="2" fill="#C5CBD5"/>
+    <rect x="290.0" y="259.5" width="218.5" height="7.5" rx="2" fill="#933644"/>
+    <rect x="511.0" y="259.5" width="87.8" height="7.5" rx="2" fill="#B24C5A"/>
+    <rect x="601.3" y="259.5" width="70.4" height="7.5" rx="2" fill="#C97581"/>
+    <rect x="674.1" y="259.5" width="47.6" height="7.5" rx="2" fill="#6D7584"/>
+    <rect x="724.2" y="259.5" width="45.0" height="7.5" rx="2" fill="#98A0AE"/>
+    <rect x="771.7" y="259.5" width="60.3" height="7.5" rx="2" fill="#C5CBD5"/>
     <rect x="290.0" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#933644"/>
-    <text x="299.5" y="286.0" xml:space="preserve"><tspan class="leg-name">Shell</tspan><tspan class="leg-pct"> 42%</tspan></text>
+    <text x="299.5" y="286.0" xml:space="preserve"><tspan class="leg-name">Shell</tspan><tspan class="leg-pct"> 41%</tspan></text>
     <rect x="365.8" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#B24C5A"/>
-    <text x="375.3" y="286.0" xml:space="preserve"><tspan class="leg-name">QML</tspan><tspan class="leg-pct"> 15%</tspan></text>
+    <text x="375.3" y="286.0" xml:space="preserve"><tspan class="leg-name">QML</tspan><tspan class="leg-pct"> 17%</tspan></text>
     <rect x="429.2" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#C97581"/>
-    <text x="438.7" y="286.0" xml:space="preserve"><tspan class="leg-name">TypeScript</tspan><tspan class="leg-pct"> 14%</tspan></text>
+    <text x="438.7" y="286.0" xml:space="preserve"><tspan class="leg-name">TypeScript</tspan><tspan class="leg-pct"> 13%</tspan></text>
     <rect x="536.0" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#6D7584"/>
     <text x="545.5" y="286.0" xml:space="preserve"><tspan class="leg-name">Python</tspan><tspan class="leg-pct"> 9%</tspan></text>
     <rect x="611.8" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#98A0AE"/>
-    <text x="621.3" y="286.0" xml:space="preserve"><tspan class="leg-name">JavaScript</tspan><tspan class="leg-pct"> 9%</tspan></text>
+    <text x="621.3" y="286.0" xml:space="preserve"><tspan class="leg-name">JavaScript</tspan><tspan class="leg-pct"> 8%</tspan></text>
     <rect x="712.4" y="278.8" width="6.2" height="6.2" rx="1.2" fill="#C5CBD5"/>
-    <text x="721.9" y="286.0" xml:space="preserve"><tspan class="leg-name">Other</tspan><tspan class="leg-pct"> 12%</tspan></text>
+    <text x="721.9" y="286.0" xml:space="preserve"><tspan class="leg-name">Other</tspan><tspan class="leg-pct"> 11%</tspan></text>
   </g>
 
   <!-- 5. Section: System & Layers (2-column split) -->
@@ -264,29 +264,29 @@
     <line x1="102" y1="472" x2="832" y2="472" stroke="#DCE0E8" stroke-width="1"/>
   </g>
   <g class="row d10">
-    <text x="28" y="498" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">1d ago:</tspan></text>
-    <line x1="102.6" y1="495.0" x2="280.0" y2="495.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
+    <text x="28" y="498" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">21h ago:</tspan></text>
+    <line x1="110.0" y1="495.0" x2="280.0" y2="495.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="498" xml:space="preserve"><tspan class="val-muted">pushed commits</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-shell</tspan></text>
   </g>
   <g class="row d11">
-    <text x="28" y="518" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">1d ago:</tspan></text>
+    <text x="28" y="518" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">2d ago:</tspan></text>
     <line x1="102.6" y1="515.0" x2="280.0" y2="515.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="518" xml:space="preserve"><tspan class="val-muted">starred repo</tspan><tspan class="rose"> → </tspan><tspan class="val">linux</tspan></text>
   </g>
   <g class="row d12">
-    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">1d ago:</tspan></text>
+    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">3d ago:</tspan></text>
     <line x1="102.6" y1="535.0" x2="280.0" y2="535.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="538" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-shell</tspan></text>
   </g>
   <g class="row d13">
-    <text x="28" y="558" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">2d ago:</tspan></text>
+    <text x="28" y="558" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">3d ago:</tspan></text>
     <line x1="102.6" y1="555.0" x2="280.0" y2="555.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="558" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-sddm</tspan></text>
   </g>
 
   <!-- 7. Footer Metadata Strip -->
   <line x1="28" y1="578" x2="832" y2="578" stroke="#DCE0E8" stroke-width="1"/>
-  <text x="28" y="597" class="foot-sync">SYNC 2026-12-04 04:59 UTC</text>
+  <text x="28" y="597" class="foot-sync">SYNC 2026-12-05 12:48 UTC</text>
 
   <!-- 8. Subtle CRT Scanlines Overlay -->
   <rect width="860" height="614" rx="10" fill="url(#scanlines)" pointer-events="none"/>
