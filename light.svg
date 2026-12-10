@@ -264,29 +264,29 @@
     <line x1="102" y1="472" x2="832" y2="472" stroke="#DCE0E8" stroke-width="1"/>
   </g>
   <g class="row d10">
-    <text x="28" y="498" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">5d ago:</tspan></text>
+    <text x="28" y="498" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">6d ago:</tspan></text>
     <line x1="102.6" y1="495.0" x2="280.0" y2="495.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="498" xml:space="preserve"><tspan class="val-muted">pushed commits</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-shell</tspan></text>
   </g>
   <g class="row d11">
-    <text x="28" y="518" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">7d ago:</tspan></text>
+    <text x="28" y="518" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">8d ago:</tspan></text>
     <line x1="102.6" y1="515.0" x2="280.0" y2="515.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="518" xml:space="preserve"><tspan class="val-muted">starred repo</tspan><tspan class="rose"> → </tspan><tspan class="val">linux</tspan></text>
   </g>
   <g class="row d12">
-    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">7d ago:</tspan></text>
+    <text x="28" y="538" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">8d ago:</tspan></text>
     <line x1="102.6" y1="535.0" x2="280.0" y2="535.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="538" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-shell</tspan></text>
   </g>
   <g class="row d13">
-    <text x="28" y="558" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">8d ago:</tspan></text>
+    <text x="28" y="558" xml:space="preserve"><tspan class="dot-bullet">. </tspan><tspan class="key">9d ago:</tspan></text>
     <line x1="102.6" y1="555.0" x2="280.0" y2="555.0" stroke="#BEC4D0" stroke-width="1.15" stroke-dasharray="1.2 5.4" stroke-linecap="round"/>
     <text x="290" y="558" xml:space="preserve"><tspan class="val-muted">created branch main</tspan><tspan class="rose"> → </tspan><tspan class="val">black-metal-sddm</tspan></text>
   </g>
 
   <!-- 7. Footer Metadata Strip -->
   <line x1="28" y1="578" x2="832" y2="578" stroke="#DCE0E8" stroke-width="1"/>
-  <text x="28" y="597" class="foot-sync">SYNC 2026-12-09 17:30 UTC</text>
+  <text x="28" y="597" class="foot-sync">SYNC 2026-12-10 19:04 UTC</text>
 
   <!-- 8. Subtle CRT Scanlines Overlay -->
   <rect width="860" height="614" rx="10" fill="url(#scanlines)" pointer-events="none"/>
