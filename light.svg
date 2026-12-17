@@ -286,7 +286,7 @@
 
   <!-- 7. Footer Metadata Strip -->
   <line x1="28" y1="578" x2="832" y2="578" stroke="#DCE0E8" stroke-width="1"/>
-  <text x="28" y="597" class="foot-sync">SYNC 2026-12-16 14:58 UTC</text>
+  <text x="28" y="597" class="foot-sync">SYNC 2026-12-17 10:42 UTC</text>
 
   <!-- 8. Subtle CRT Scanlines Overlay -->
   <rect width="860" height="614" rx="10" fill="url(#scanlines)" pointer-events="none"/>
